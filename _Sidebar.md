@@ -1,0 +1,117 @@
+**Start here**
+
+- [Home](Home)
+- [What the Remake Changes](What-the-Remake-Changes)
+- [FAQ](FAQ)
+
+**Installing**
+
+- [Installing](Installing)
+- [Installing on a Mac](Installing-on-a-Mac)
+- [Installing on Windows](Installing-on-Windows)
+- [Installing on Steam Deck and Linux](Installing-on-Steam-Deck-and-Linux)
+- [Updating](Updating)
+- [Using Setup](Using-Setup)
+
+**Playing**
+
+- [Known Issues](Known-Issues)
+- [Reporting Bugs](Reporting-Bugs)
+- [Testing Guide](Testing-Guide)
+
+**Mods**
+
+- [Using Mods](Using-Mods)
+- [Community Mods](Community-Mods)
+- [Classic KOTOR 2 Mods](Classic-KOTOR-2-Mods)
+
+**Modding**
+
+- [Modding](Modding)
+- [Modding Wiki](Modding-Wiki)
+- [Your First Mod](Your-First-Mod)
+- [Modding Recipes](Modding-Recipes)
+- [Hooks Explained](Hooks-Explained)
+- [Characters and Scenes](Characters-and-Scenes)
+- [New Levels and Planets](New-Levels-and-Planets)
+- [Conversations, Quests and Stores](Conversations-Quests-and-Stores)
+- [Adding Items](Adding-Items)
+- [Outfits and Textures](Outfits-and-Textures)
+- [Texture Overhauls](Texture-Overhauls)
+- [Replacing Script Functions](Replacing-Script-Functions)
+- [Mod Settings and New Game Choices](Mod-Settings-and-New-Game-Choices)
+- [Saving a Mod's State](Saving-a-Mods-State)
+- [Making a Game Mode](Making-a-Game-Mode)
+- [Working with Other Mods](Working-with-Other-Mods)
+- [Testing a Mod](Testing-a-Mod)
+- [Bring a KOTOR Mod Over](Bring-a-KOTOR-Mod-Over)
+- [Packing and Sharing Mods](Packing-and-Sharing-Mods)
+- [Modding Limitations](Modding-Limitations)
+- [Example Hardcore](Example-Hardcore)
+- [Example Prequel Robes](Example-Prequel-Robes)
+- [Reference mod.json](Reference-mod.json)
+- [Reference KotorMod](Reference-KotorMod)
+- [Reference The Kotor Object](Reference-The-Kotor-Object)
+- [Reference Item Fields](Reference-Item-Fields)
+- [Hook Reference](Hook-Reference)
+
+**The project**
+
+- [Roadmap](Roadmap)
+- [Changelog](Changelog)
+- [Credits and Legal](Credits-and-Legal)
+
+<details><summary><b>Every hook</b></summary>
+
+- [alignment_change](Hook-alignment_change)
+- [alignment_changed](Hook-alignment_changed)
+- [attack_bonus](Hook-attack_bonus)
+- [attack_made](Hook-attack_made)
+- [can_attack](Hook-can_attack)
+- [can_equip](Hook-can_equip)
+- [can_load](Hook-can_load)
+- [container_opened](Hook-container_opened)
+- [conversation_ended](Hook-conversation_ended)
+- [conversation_started](Hook-conversation_started)
+- [crafting_cost](Hook-crafting_cost)
+- [damage_dealt](Hook-damage_dealt)
+- [damaged](Hook-damaged)
+- [dark_stage](Hook-dark_stage)
+- [defense](Hook-defense)
+- [deflect_chance](Hook-deflect_chance)
+- [deflected](Hook-deflected)
+- [died](Hook-died)
+- [door_opened](Hook-door_opened)
+- [enemy_think](Hook-enemy_think)
+- [force_cost](Hook-force_cost)
+- [form_bonus](Hook-form_bonus)
+- [form_changed](Hook-form_changed)
+- [game_started](Hook-game_started)
+- [global_changed](Hook-global_changed)
+- [heal_amount](Hook-heal_amount)
+- [heartbeat](Hook-heartbeat)
+- [influence_change](Hook-influence_change)
+- [influence_changed](Hook-influence_changed)
+- [item_added](Hook-item_added)
+- [item_removed](Hook-item_removed)
+- [journal_updated](Hook-journal_updated)
+- [level_leaving](Hook-level_leaving)
+- [level_loaded](Hook-level_loaded)
+- [level_up](Hook-level_up)
+- [minigame_finished](Hook-minigame_finished)
+- [minigame_started](Hook-minigame_started)
+- [npc_scene](Hook-npc_scene)
+- [npc_spawned](Hook-npc_spawned)
+- [paused](Hook-paused)
+- [player_down](Hook-player_down)
+- [regen_rate](Hook-regen_rate)
+- [run_finished](Hook-run_finished)
+- [script_run](Hook-script_run)
+- [shield_rate](Hook-shield_rate)
+- [skill](Hook-skill)
+- [store_bought](Hook-store_bought)
+- [store_price](Hook-store_price)
+- [store_sold](Hook-store_sold)
+- [xp_award](Hook-xp_award)
+
+</details>

@@ -1,5 +1,3 @@
-# Modding guide
-
 > [!WARNING]
 > **This is early access.** Peragus, the Harbinger, the Ebon Hawk and Telos are rebuilt. Things
 > are expected to be broken: missing features, bugs, rough edges. I can't fix, port or implement everything. The goal
@@ -7,10 +5,7 @@
 > modernizing its systems more than needed. Mod support follows the same idea: it gives you hooks into the original
 > rules rather than a new game. The modding API is locked: what's there stays (see "The API's promise" below).
 
-The full guide, with a page for every hook, recipes and step-by-step tutorials, is the **modding wiki**: `modding/wiki/`
-in the download repository (`modding_wiki/docs/` in the game's project). This file is the short version. Good places to
-start there: **Your first mod** (`getting-started/first-mod.md`), **Recipes** (`guides/recipes.md`) and **Bring a KOTOR
-mod over** (`guides/porting.md`).
+The full guide, with a page for every hook, recipes and step-by-step tutorials, is the rest of the Modding pages here (the sidebar). This page is the short version. Good places to start: [Your First Mod](Your-First-Mod), [Modding Recipes](Modding-Recipes) and [Bring a KOTOR Mod Over](Bring-a-KOTOR-Mod-Over).
 
 **Contents**
 1. [What a mod can do](#what-a-mod-can-do)
@@ -39,6 +34,10 @@ mod over** (`guides/porting.md`).
 | New models | A `models` folder of `.glb` files that replace rooms, props, bodies, heads and weapons by name | A reshaped prop or weapon |
 | New voices, sounds and music | A `sounds` folder: a voice line, effect or music track by its name | A recast voice, a new soundtrack |
 | New or rewritten conversations | A `conversations` folder of `.dialogue` files, by the conversation's name | A rewritten talk, or a new one a script starts |
+| Characters of your own | `add_character` and `spawn_character`: a name, a model of the mod's or the game's, a voice, a conversation | Starlight Club's singer |
+| Scenes | `begin_scene`, `show`, `say`, `play_animation`, `walk_to`, `fade`, `end_scene` | A song and a dance on a stage |
+| New levels and planets | A `levels` folder in the game's level format (`modding/tools/new_mod_level.py` starts one), `add_planet`, `link_door`, `travel` | Starlight Club |
+| Classic expansions (new planets and areas) | Setup builds them in: their installer is run on its copy of the game, their levels built with the game's | A downloaded expansion |
 
 Mods **add** and **hook**: they never edit the game's files. That's what lets several mods run together and be switched
 off cleanly.
@@ -272,6 +271,41 @@ case, no extension). Later mods in the load order win, and turning the mod off b
 - A folder mod's models and conversations are read as the game runs; a packed mod's (`modding/tools/pack_art_mod.py`) are
   imported, which loads faster.
 
+## Characters, scenes, levels and planets
+
+The full guides are in the modding wiki: Characters and scenes, and New levels and planets. In short:
+
+```gdscript
+extends KotorMod
+
+func _mod_ready() -> void:
+    add_character("singer", {"name": "Vex Tallon", "appearance": 47, "conversation": "mod_singer", "tag": "VEX_TALLON"})
+    add_planet("club", {"name": "Starlight Club", "icon": "planet.png", "at": [640, 430], "module": "stclub01"})
+    on(&"level_loaded", func(module):
+        if module == "stclub01":
+            spawn_character("singer", "STCLUB01_STAGE"))
+
+func dance(vex: Node3D) -> void:          # a scene: await it through
+    begin_scene()
+    show(vex)
+    await say(vex, "This one's for you.", "vex_01")     # vex_01.ogg in the mod's sounds folder
+    show(vex, 5.5, true)
+    play_animation(vex, "dance", 6.0)
+    await wait(6.0)
+    end_scene()
+```
+
+- **A character** starts from one of the game's appearances (its skeleton, animations and walk). Give it a `body` and
+  `head` of the mod's (`models` folder, by file name) to have a model of its own; keep the skeleton's bone names.
+- **A level** of the mod's is a folder in `levels`, in the game's level format: `python3 modding/tools/new_mod_level.py <mod
+  folder> <level>` writes one you can walk around in, to build yours from. It's read straight from the mod.
+- **Getting there**: a planet on the galaxy map (`add_planet`), a door of a game level sent there (`link_door`), or
+  `travel(level, waypoint)` from anywhere.
+- **Classic expansions** that add planets aren't remake mods: players download them and Setup builds them in (its Mods
+  page lists them). See "Classic KOTOR 2 mods" below.
+
+`modding/examples/starlight_club` has all of it: a club on its own planet, and a singer who dances when you ask.
+
 ## Current limitations
 
 What a mod **can't** do yet. Most of these are planned; some may never be, since the aim is to recreate the
@@ -279,13 +313,12 @@ original engine, not to rebuild it.
 
 | Limitation | What to do instead |
 |---|---|
-| **Only part of the game exists**: Peragus, the Harbinger, the Ebon Hawk and Telos. No new areas | Mods that hook rules and items work everywhere the game goes later |
-| **No new levels or areas.** A mod can't add a level or change a level's layout | Change what happens in a level through hooks and script functions |
+| **Only part of the game exists**: Peragus, the Harbinger, the Ebon Hawk and Telos | Mods that hook rules and items work everywhere the game goes later. New places come as a mod's own levels or a classic expansion |
+| **A game level's layout can't be changed**: its rooms and floor are the game's | Add a level of your own (`levels` folder) and send a door to it with `link_door` |
 | **A replaced model can't move walls or floors**: the walkable layout comes from the game's walkmesh | Change how a room looks, not its shape underfoot |
 | **Hooks exist for 50 decisions and events** (the tables below), stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
 | **A folder mod's `main.gd` is read as source**: no `class_name`, no `preload` of files beside it | `load(mod_path("..."))`, or pack it into a `.zip` |
 | **Mac only for now**; a Windows build comes later | |
-| **Pazaak isn't in yet**, so `minigame_started` says `"turret"` or `"swoop"` | Listen for any kind: the others will use the same events |
 | **A classic KOTOR 2 mod brings only its pictures and models** (see below) | Its scripts, conversations and tables would need porting: hooks, items and the mod's own conversations do most of it |
 
 ## Classic KOTOR 2 mods
@@ -302,6 +335,12 @@ over the game it builds from:
   "Bring a KOTOR mod over" shows how.
 
 What was used and what wasn't, for each one, is in the build's `classic_mods.json`.
+
+**Expansions are the exception.** A classic mod that adds planets or areas (new levels, shipped as `.mod` files) is
+built in whole: Setup finds it in the Downloads folder (or dropped on its window), lists it on the Mods page under
+"Expansions: new planets and areas", and its build runs the mod's own TSLPatcher installer on the pipeline's copy of
+the game (`step05b_expansions.py`), never the game itself. Its tables, text, scripts and conversations are patched over
+TSLRCM's, and its new levels are built with the game's. Adding or removing one builds the game data again.
 
 ## The API's promise
 
@@ -413,7 +452,7 @@ and an example. The tables below are written from the same descriptions, so they
 | `store_price` | modifier | `int`, ctx `{store, resref, buying}` | What an item costs to buy at a store, or what the store pays for it. |
 | `store_bought` | event | `store: String, resref: String, price: int` | The player bought an item. |
 | `store_sold` | event | `store: String, resref: String, price: int` | The player sold an item. |
-| `minigame_started` | event | `kind: String` | A minigame has begun: "turret" (the Ebon Hawk's gun on Peragus) or "swoop" (the race on Telos). Pazaak will say so too once it's in. |
+| `minigame_started` | event | `kind: String` | A minigame has begun: "turret" (the Ebon Hawk's gun on Peragus), "swoop" (the races on Telos and Nar Shaddaa) or "pazaak" (once the side deck is picked and the first card is dealt). |
 | `minigame_finished` | event | `kind: String, result: int` | A minigame has ended. |
 
 ### Lightsabers and forms
@@ -476,6 +515,7 @@ Four examples of content, each in `mods_examples` and tested by `tools/content_m
 | Aqualish Trader (`aqualish_trader`) | The cantina's Aqualish sells field supplies | `add_store` and `open_store`, opened from its conversation |
 | Clean Floors (`clean_floors`) | One of Peragus's floor textures replaced by a picture of its own | A texture overhaul: `mod.json` and pictures named as the game's, no script |
 | Swoop Coach (`swoop_coach`) | Keeps your best swoop time, says the time to beat, pays a bonus for a new best | `minigame_started` and `minigame_finished`, a setting, `save_data` |
+| Starlight Club (`starlight_club`) | A club on a planet of its own, and the singer Vex Tallon, who dances on its stage when you ask | `add_planet`, a `levels` folder (`modding/tools/new_mod_level.py`), `add_character`, `spawn_character`, a scene: `say`, `show`, `play_animation`, `begin_scene` (tested by `tools/mod_world_test.gd`) |
 
 ## More examples: Starter Mod and five gameplay mods
 

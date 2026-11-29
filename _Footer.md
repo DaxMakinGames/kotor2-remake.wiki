@@ -1,0 +1,1 @@
+Unofficial fan project, free to use: not affiliated with or endorsed by Lucasfilm, Disney, Obsidian, Aspyr or EA. No files from the original game are included. [Download](https://github.com/DaxMakinGames/kotor2-remake/releases/latest) · [Report a bug](https://github.com/DaxMakinGames/kotor2-remake/issues/new/choose)
