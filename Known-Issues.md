@@ -1,5 +1,5 @@
 Things I already know about in the demo, so you don't need to report them (but if you find out more, add it to the
-issue linked here, or open one). Last updated for **0.9.23** (early access).
+issue linked here, or open one). Last updated for **0.9.24** (early access).
 
 ## Installing
 
