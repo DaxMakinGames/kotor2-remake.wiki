@@ -1,34 +1,52 @@
-<div align="center">
+**The wiki has moved to the website: [https://daxmakingames.github.io/kotor2-remake/](https://daxmakingames.github.io/kotor2-remake/)**
 
-**A fan remake of *Star Wars: Knights of the Old Republic II – The Sith Lords* in a modern engine.**<br>
-The original game's own levels, conversations and scripts, built on your computer from **your own copy** of the game.
+Every page that was here is there, kept up to date with each release:
 
-</div>
-
-> [!WARNING]
-> **Early access.** Peragus and the Harbinger start to finish, the Ebon Hawk and Telos, on Mac, Windows and Steam
-> Deck. Things are expected to be broken. See the [Known Issues](Known-Issues) before reporting one.
-
-## Start here
-
-| | |
-|---|---|
-| **New here?** | [What the Remake Changes](What-the-Remake-Changes) · [FAQ](FAQ) |
-| **Install it** | [Installing](Installing): [Mac](Installing-on-a-Mac) · [Windows](Installing-on-Windows) · [Steam Deck and Linux](Installing-on-Steam-Deck-and-Linux) |
-| **Already playing?** | [Updating](Updating) · [Using Setup](Using-Setup) · [Known Issues](Known-Issues) |
-| **Something wrong?** | [Reporting Bugs](Reporting-Bugs) · [Testing Guide](Testing-Guide) |
-| **Mods** | [Using Mods](Using-Mods) · [Community Mods](Community-Mods) · [Expansions](Using-Setup#expansions-new-planets-and-areas) |
-| **Making mods** | [Modding](Modding) · [Your First Mod](Your-First-Mod) · [Modding Recipes](Modding-Recipes) · [Characters and Scenes](Characters-and-Scenes) · [New Levels and Planets](New-Levels-and-Planets) · [Hook Reference](Hook-Reference) |
-| **The project** | [Roadmap](Roadmap) · [Changelog](Changelog) · [Credits and Legal](Credits-and-Legal) |
-
-## What it is
-
-An **engine recreation**: the original game as it was, the same story, rules, levels and voices, running in the Godot
-engine, with a light touch of modernization (graphics settings, an optional Enhanced look, modern menus, controller
-support, quality-of-life options). Nothing from the original game is in the download. **Setup** builds the game on your
-computer from your own copy of KOTOR 2 and one free community mod, TSLRCM.
-
-It's free, and it always will be. It's unofficial: not affiliated with or endorsed by Lucasfilm, Disney, Obsidian,
-Aspyr or EA.
-
-**Download:** [the latest release](https://github.com/DaxMakinGames/kotor2-remake/releases/latest).
+- [Adding Items](https://daxmakingames.github.io/kotor2-remake/Adding-Items/)
+- [Bring a KOTOR Mod Over](https://daxmakingames.github.io/kotor2-remake/Bring-a-KOTOR-Mod-Over/)
+- [Changelog](https://daxmakingames.github.io/kotor2-remake/Changelog/)
+- [Changing Part of a Conversation](https://daxmakingames.github.io/kotor2-remake/Changing-Part-of-a-Conversation/)
+- [Characters and Scenes](https://daxmakingames.github.io/kotor2-remake/Characters-and-Scenes/)
+- [Classic KOTOR 2 Mods](https://daxmakingames.github.io/kotor2-remake/Classic-KOTOR-2-Mods/)
+- [Community Mods](https://daxmakingames.github.io/kotor2-remake/Community-Mods/)
+- [Companions of Your Own](https://daxmakingames.github.io/kotor2-remake/Companions-of-Your-Own/)
+- [Conversations Quests and Stores](https://daxmakingames.github.io/kotor2-remake/Conversations-Quests-and-Stores/)
+- [Credits and Legal](https://daxmakingames.github.io/kotor2-remake/Credits-and-Legal/)
+- [Enemy AI](https://daxmakingames.github.io/kotor2-remake/Enemy-AI/)
+- [Example Hardcore](https://daxmakingames.github.io/kotor2-remake/Example-Hardcore/)
+- [Example Prequel Robes](https://daxmakingames.github.io/kotor2-remake/Example-Prequel-Robes/)
+- [FAQ](https://daxmakingames.github.io/kotor2-remake/FAQ/)
+- [HUD Widgets and Menu Pages](https://daxmakingames.github.io/kotor2-remake/HUD-Widgets-and-Menu-Pages/)
+- [Hooks Explained](https://daxmakingames.github.io/kotor2-remake/Hooks-Explained/)
+- [Installing on Steam Deck and Linux](https://daxmakingames.github.io/kotor2-remake/Installing-on-Steam-Deck-and-Linux/)
+- [Installing on Windows](https://daxmakingames.github.io/kotor2-remake/Installing-on-Windows/)
+- [Installing on a Mac](https://daxmakingames.github.io/kotor2-remake/Installing-on-a-Mac/)
+- [Installing](https://daxmakingames.github.io/kotor2-remake/Installing/)
+- [Known Issues](https://daxmakingames.github.io/kotor2-remake/Known-Issues/)
+- [Making a Game Mode](https://daxmakingames.github.io/kotor2-remake/Making-a-Game-Mode/)
+- [Mod Settings and New Game Choices](https://daxmakingames.github.io/kotor2-remake/Mod-Settings-and-New-Game-Choices/)
+- [Modding Limitations](https://daxmakingames.github.io/kotor2-remake/Modding-Limitations/)
+- [Modding Recipes](https://daxmakingames.github.io/kotor2-remake/Modding-Recipes/)
+- [Modding Wiki](https://daxmakingames.github.io/kotor2-remake/Modding-Wiki/)
+- [Modding](https://daxmakingames.github.io/kotor2-remake/Modding/)
+- [New Feats Powers and Classes](https://daxmakingames.github.io/kotor2-remake/New-Feats-Powers-and-Classes/)
+- [New Levels and Planets](https://daxmakingames.github.io/kotor2-remake/New-Levels-and-Planets/)
+- [Outfits and Textures](https://daxmakingames.github.io/kotor2-remake/Outfits-and-Textures/)
+- [Packing and Sharing Mods](https://daxmakingames.github.io/kotor2-remake/Packing-and-Sharing-Mods/)
+- [Reference Item Fields](https://daxmakingames.github.io/kotor2-remake/Reference-Item-Fields/)
+- [Reference KotorMod](https://daxmakingames.github.io/kotor2-remake/Reference-KotorMod/)
+- [Reference The Kotor Object](https://daxmakingames.github.io/kotor2-remake/Reference-The-Kotor-Object/)
+- [Reference mod.json](https://daxmakingames.github.io/kotor2-remake/Reference-mod.json/)
+- [Replacing Script Functions](https://daxmakingames.github.io/kotor2-remake/Replacing-Script-Functions/)
+- [Reporting Bugs](https://daxmakingames.github.io/kotor2-remake/Reporting-Bugs/)
+- [Roadmap](https://daxmakingames.github.io/kotor2-remake/Roadmap/)
+- [Saving a Mods State](https://daxmakingames.github.io/kotor2-remake/Saving-a-Mods-State/)
+- [Testing Guide](https://daxmakingames.github.io/kotor2-remake/Testing-Guide/)
+- [Testing a Mod](https://daxmakingames.github.io/kotor2-remake/Testing-a-Mod/)
+- [Texture Overhauls](https://daxmakingames.github.io/kotor2-remake/Texture-Overhauls/)
+- [Updating](https://daxmakingames.github.io/kotor2-remake/Updating/)
+- [Using Mods](https://daxmakingames.github.io/kotor2-remake/Using-Mods/)
+- [Using Setup](https://daxmakingames.github.io/kotor2-remake/Using-Setup/)
+- [What the Remake Changes](https://daxmakingames.github.io/kotor2-remake/What-the-Remake-Changes/)
+- [Working with Other Mods](https://daxmakingames.github.io/kotor2-remake/Working-with-Other-Mods/)
+- [Your First Mod](https://daxmakingames.github.io/kotor2-remake/Your-First-Mod/)
