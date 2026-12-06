@@ -1,4 +1,4 @@
-Every hook the game offers, 50 in all. **Modifiers** change a value before the game uses it: every mod that hooked one gets it in load order. **Events** tell every listening mod that something happened. See [Hooks explained](https://github.com/DaxMakinGames/kotor2-remake/guides/hooks.md) for how to use them.
+Every hook the game offers, 80 in all. **Modifiers** change a value before the game uses it: every mod that hooked one gets it in load order. **Events** tell every listening mod that something happened. See [Hooks explained](https://github.com/DaxMakinGames/kotor2-remake/guides/hooks.md) for how to use them.
 
 ## Game flow
 
@@ -84,3 +84,58 @@ Every hook the game offers, 50 in all. **Modifiers** change a value before the g
 |---|---|---|
 | [form_bonus](Hook-form_bonus) | modifier | One of a form's numbers, as it applies right now: a lightsaber form (Shii-Cho to Juyo) or a Force form (Force Channel to Force Mastery). |
 | [form_changed](Hook-form_changed) | event | Someone took up a form, or let one go. |
+
+## Combat details
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [critical_range](Hook-critical_range) | modifier | A weapon's critical numbers for one attack: how wide its threat range is and what a critical multiplies damage by. |
+| [critical_hit](Hook-critical_hit) | event | A blow was a confirmed critical. |
+| [saving_throw](Hook-saving_throw) | modifier | Someone's Fortitude, Reflex or Will save bonus, whenever a save is rolled. |
+| [effect_seconds](Hook-effect_seconds) | modifier | How long a timed effect lasts: a stun, a poison, a Force power's buff, a slow. |
+| [effect_applied](Hook-effect_applied) | event | An effect landed on someone. |
+| [grenade_effect](Hook-grenade_effect) | modifier | What a grenade does when it goes off, read from its item. |
+| [mine_set](Hook-mine_set) | event | The player set a mine from a kit. |
+
+## Skills and checks
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [skill_check](Hook-skill_check) | modifier | A skill check outside combat: picking a lock, setting, disarming or recovering a mine, an enemy noticing someone in stealth. |
+| [skill_checked](Hook-skill_checked) | event | A skill check outside combat was made. |
+| [dialogue_check](Hook-dialogue_check) | modifier | Whether a conversation's line or reply is offered: the answer of the script that guards it. |
+| [use_minigame](Hook-use_minigame) | modifier | Whether a lock, terminal or repair is played as a minigame rather than the dice. |
+
+## Enemy AI
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [enemy_target](Hook-enemy_target) | modifier | Who an enemy fights, chosen each time it's ready to act. |
+| [target_score](Hook-target_score) | modifier | How much an enemy wants a target: lower is likelier (distance, less a grace for its current target and the wounded, plus a little for crowding). |
+| [enemy_action](Hook-enemy_action) | modifier | What an enemy does this turn, once it has a target and isn't busy. |
+| [enemy_power](Hook-enemy_power) | modifier | The Force power an enemy uses on its target. |
+
+## Party and loot
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [companion_target](Hook-companion_target) | modifier | Who a companion fights. |
+| [companion_action](Hook-companion_action) | modifier | What a companion does this turn. |
+| [companion_power](Hook-companion_power) | modifier | The Force power a companion uses. |
+| [can_join_party](Hook-can_join_party) | modifier | Whether a companion can be picked at party select. |
+| [party_changed](Hook-party_changed) | event | Someone joined or left the party. |
+| [container_loot](Hook-container_loot) | modifier | What's left in a container when it's opened: a crate, a footlocker, a body. |
+| [upgrade_fitted](Hook-upgrade_fitted) | event | An upgrade was fitted to an item at a workbench, or taken out. |
+| [item_text](Hook-item_text) | modifier | An item's description where the inventory, the character's equipment and the workbench show it. |
+| [combo](Hook-combo) | event | A party combo landed: two of the party acted on one enemy within a round, in a fitting pair. |
+| [combo_damage](Hook-combo_damage) | modifier | A party combo's extra damage. |
+| [cache_found](Hook-cache_found) | event | A hidden cache was opened. |
+| [cache_loot](Hook-cache_loot) | modifier | What a hidden cache holds. |
+
+## Progress and records
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [power_cast](Hook-power_cast) | event | A Force power was used. |
+| [bestiary_updated](Hook-bestiary_updated) | event | An enemy was beaten and counted in the bestiary. |
+| [achievement_earned](Hook-achievement_earned) | event | An achievement was earned (kept across games on this computer). |
