@@ -25,6 +25,7 @@ Every page that was here is there, kept up to date with each release:
 - [Known Issues](https://daxmakingames.github.io/kotor2-remake/Known-Issues/)
 - [Making a Game Mode](https://daxmakingames.github.io/kotor2-remake/Making-a-Game-Mode/)
 - [Mod Settings and New Game Choices](https://daxmakingames.github.io/kotor2-remake/Mod-Settings-and-New-Game-Choices/)
+- [Mod Starter Project](https://daxmakingames.github.io/kotor2-remake/Mod-Starter-Project/)
 - [Modding Limitations](https://daxmakingames.github.io/kotor2-remake/Modding-Limitations/)
 - [Modding Recipes](https://daxmakingames.github.io/kotor2-remake/Modding-Recipes/)
 - [Modding Wiki](https://daxmakingames.github.io/kotor2-remake/Modding-Wiki/)
